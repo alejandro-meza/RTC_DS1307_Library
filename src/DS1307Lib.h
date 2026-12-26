@@ -96,6 +96,10 @@ class DS1307Clock {
     static uint8_t dToBcd(uint8_t num);
     // Converts a BCD number to decimal format.
     static uint8_t bcdToD(uint8_t num);
+    // Converts the hours register (12-hour or 24-hour format) to an hour from 0 to 23.
+    static uint8_t decodeHour(uint8_t hourReg);
+    // Converts an hour from 0 to 23 to the hours register value in the given format.
+    static uint8_t encodeHour(uint8_t hour24, bool use12Hour);
 };
 
 #ifdef RTC

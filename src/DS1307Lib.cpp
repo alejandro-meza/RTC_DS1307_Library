@@ -70,7 +70,7 @@ bool DS1307Clock::readTime(tmElements_t &tm) {
     sec = Wire.read();
     tm.Second = bcdToD(sec & 0x7F);
     tm.Minute = bcdToD(Wire.read());
-    tm.Hour = bcdToD(Wire.read() & 0x3f);//Mask = 00111111 24h Format
+    tm.Hour = decodeHour(Wire.read()); // Always 0-23, in either format
     tm.Wday = bcdToD(Wire.read());
     tm.Day = bcdToD(Wire.read());
     tm.Month = bcdToD(Wire.read());
@@ -122,39 +122,19 @@ unsigned char DS1307Clock::isRunning() {
 
 
 bool DS1307Clock::readHourFormat() {
-    uint8_t hourReg = readReg(0x02); // Leer el registro de hora del DS1307
+    uint8_t hourReg = readReg(0x02); // Read the hours register
 
-    // Verificar si está en formato de 12 horas
-    is12HourFormat = (hourReg & 0x40) != 0;
-
-    if (is12HourFormat) {
-        uint8_t hour24 = bcdToD(hourReg & 0x3F); // Extraer hora en formato 24h
-        isPMFlag = isPM(hour24); // Ahora no hay conflicto con TimeLib
-    } else {
-        isPMFlag = false; // En formato 24h, no existe AM/PM
-    }
+    is12HourFormat = (hourReg & 0x40) != 0;               // Bit 6: 12-hour mode
+    isPMFlag = is12HourFormat && (hourReg & 0x20) != 0;   // Bit 5: PM, only in 12-hour mode
     return true;
 }
 
 
 bool DS1307Clock::writeHourFormat() {
-    uint8_t hourReg = readReg(0x02); // Leer el registro de hora
+    uint8_t hour24 = decodeHour(readReg(0x02)); // Valid whatever the current format is
 
-    uint8_t hour24 = bcdToD(hourReg & 0x3F); // Convertir BCD a decimal (24h)
-    uint8_t newReg = 0;
-
-    if (is12HourFormat) {
-        uint8_t hour12 = hourFormat12(hour24); // Convertir a formato 12h
-        isPMFlag = isPM(hour24); // Ahora no hay conflicto con TimeLib
-
-        newReg = 0x40; // Bit 6 en 1 = formato 12h
-        if (isPMFlag) newReg |= 0x20; // Bit 5 en 1 = PM
-        newReg |= dToBcd(hour12) & 0x1F; // Convertir a BCD (1-12)
-    } else {
-        newReg = dToBcd(hour24) & 0x3F; // Mantener formato 24h
-    }
-
-    writeReg(0x02, newReg); // Escribir la nueva configuración
+    isPMFlag = is12HourFormat && hour24 >= 12;
+    writeReg(0x02, encodeHour(hour24, is12HourFormat));
     return true;
 }
 
@@ -197,6 +177,21 @@ uint8_t DS1307Clock::dToBcd(uint8_t num) {
 
 uint8_t DS1307Clock::bcdToD(uint8_t num) {
     return ((num >> 4) * 10) + (num & 0x0F); // Tens from the upper 4 bits, units from the lower 4 bits
+}
+
+uint8_t DS1307Clock::decodeHour(uint8_t hourReg) {
+    if (!(hourReg & 0x40)) return bcdToD(hourReg & 0x3F); // 24-hour mode
+
+    uint8_t hour = bcdToD(hourReg & 0x1F) % 12; // 12 AM and 12 PM become 0
+    return (hourReg & 0x20) ? hour + 12 : hour;
+}
+
+uint8_t DS1307Clock::encodeHour(uint8_t hour24, bool use12Hour) {
+    if (!use12Hour) return dToBcd(hour24);
+
+    uint8_t hour12 = hour24 % 12;
+    if (hour12 == 0) hour12 = 12;
+    return 0x40 | (hour24 >= 12 ? 0x20 : 0x00) | dToBcd(hour12);
 }
 
 // Static variable initialization

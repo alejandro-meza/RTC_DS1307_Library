@@ -182,7 +182,7 @@ void sendCurrentTime(String params) {
     int h = hour(); // Get the hour in 24h format
 
     if (RTC.is12HourFormat) {
-        RTC.isPMFlag = isPM(h); // Determine if it's AM or PM
+        RTC.isPMFlag = h >= 12; // Determine if it's AM or PM
         int hour12 = (h == 0) ? 12 : (h > 12 ? h - 12 : h); // Convert 0->12 AM, 13->1 PM, etc.
 
         Serial.print(hour12);
