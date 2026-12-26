@@ -1,0 +1,53 @@
+# Python (tools/)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Arduino and PlatformIO build output
+build/
+.pio/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Coding agents: instructions and installs belong to each machine, not to the
+# library. Ignored for everyone, so that `git add -A` cannot publish them.
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.claude/
+.codex/
+.agents/
+.cursor/
+.kilo/
+.kilocode/
+.kimi-code/
+
+# Session state: describes one session on one machine
+HANDOFF.md
+PITFALLS.md
+PLAN.md
+PLAN-*.md
+.handoff/
+
+# Private notes, research and drafts
+.docs/
+.local/
+/docs/private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.key
+*.pem
