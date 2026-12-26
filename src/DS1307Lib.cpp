@@ -83,6 +83,10 @@ bool DS1307Clock::readTime(tmElements_t &tm) {
 }
 
 bool DS1307Clock::writeTime(tmElements_t &tm) {
+    // Keep the hour format the chip is using (readReg returns 0xFF on a failed read)
+    uint8_t hourReg = readReg(0x02);
+    bool use12Hour = hourReg != 0xFF && (hourReg & 0x40);
+
     // Stop the clock (CH bit activated)
     Wire.beginTransmission(DS1307_ADDRESS);
     Wire.write((uint8_t)0x00); // Point to the seconds register
@@ -90,7 +94,7 @@ bool DS1307Clock::writeTime(tmElements_t &tm) {
 
     // Convert and write main registers in BCD format
     Wire.write(dToBcd(tm.Minute));// Minutes
-    Wire.write(dToBcd(tm.Hour));  // Hours
+    Wire.write(encodeHour(tm.Hour, use12Hour)); // Hours
     Wire.write(dToBcd(tm.Wday));  // Day of the week
     Wire.write(dToBcd(tm.Day));   // Day of the month
     Wire.write(dToBcd(tm.Month)); // Month

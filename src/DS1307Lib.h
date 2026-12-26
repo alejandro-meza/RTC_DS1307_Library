@@ -55,6 +55,7 @@ class DS1307Clock {
     static bool readTime(tmElements_t &tm);
 
     // Writes the time to the RTC using a tmElements_t structure.
+    // tm.Hour is always 0-23; the chip keeps its current 12-hour or 24-hour format.
     // Returns true if the write was successful, false in case of an error.
     static bool writeTime(tmElements_t &tm);
 
