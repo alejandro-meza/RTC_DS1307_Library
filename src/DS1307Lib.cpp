@@ -3,7 +3,8 @@
  * 
  * Based on the DS1307RTC library by Michael Margolis.
  * 
- * Copyright (c) 2025 Alejandro Meza
+ * Copyright (c) Michael Margolis 2009
+ * Copyright (c) 2025 Alejandro Meza (modified version, since January 27, 2025)
  * Website: http://mcuelectronica.com.ar
  * Contact: mcu.electronica@gmail.com
  * 

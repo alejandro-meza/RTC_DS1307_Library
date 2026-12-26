@@ -71,9 +71,16 @@ void loop() {
   - `rtc_sync.py COM5 utc`  Syncs the RTC with system UTC time.
   - `rtc_sync.py COM5 local`  Syncs the RTC with system local time.
 
+## Credits
+
+This library is a modified version of [DS1307RTC](https://github.com/PaulStoffregen/DS1307RTC), written by Michael Margolis and maintained by Paul Stoffregen.
+
+- **From DS1307RTC:** the class structure and the global `RTC` object, reading and writing the time, Unix timestamp access, the running check and BCD conversion.
+- **Added here by Alejandro Meza:** 12-hour and 24-hour formats, square wave output control, register and RAM access, the serial command examples and the Python tools.
+
 ## License
 
-This library is distributed under the GNU Lesser General Public License (LGPL) version 3. See the `COPYING.LESSER.txt` file for more details.
+This library is distributed under the GNU Lesser General Public License (LGPL), version 2.1 or (at your option) any later version, the same terms as DS1307RTC. See the [LICENSE](LICENSE) file for more details.
 
 ## Additional Resources
 
