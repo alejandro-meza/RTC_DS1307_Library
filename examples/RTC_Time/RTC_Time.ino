@@ -38,6 +38,17 @@
 #include <Wire.h>       // Library for I2C communication
 #include <DS1307Lib.h>  // DS1307 RTC library, returns time as time_t (seconds since 1970)
 
+// ---------------------- Pins ----------------------
+#if defined(ARDUINO_ARCH_ESP8266)
+const int SQW_PIN = 14;  // GPIO14 (D5): the ESP8266 has no A3 pin
+#else
+const int SQW_PIN = A3;
+#endif
+
+#ifndef LED_BUILTIN
+#define LED_BUILTIN 2    // Some ESP32 boards do not define it; change it to match yours
+#endif
+
 // ---------------------- Global configuration ----------------------
 unsigned long lastCommandTime = 0;
 const unsigned long commandInterval = 1000; // Interval of 1 second
@@ -75,8 +86,8 @@ void setup() {
   Serial.begin(9600);
   while (!Serial);   // Wait for serial port to be ready (needed on boards like Leonardo)
 
-  // Set A3 pin as input for SQWOUT pin
-  pinMode(A3, INPUT);
+  // Set the pin wired to SQW/OUT as input
+  pinMode(SQW_PIN, INPUT);
   // Set LED_BUILTIN as output
   pinMode(LED_BUILTIN, OUTPUT);
 
@@ -116,9 +127,9 @@ void loop() {
     lastCommandTime = millis(); // Update the last command time
   }
 
-  // Read A3 pin state and set LED_BUILTIN accordingly
-  int stateA3 = digitalRead(A3);
-  digitalWrite(LED_BUILTIN, stateA3);
+  // Read the SQW/OUT state and set LED_BUILTIN accordingly
+  int sqwState = digitalRead(SQW_PIN);
+  digitalWrite(LED_BUILTIN, sqwState);
 
   // Periodic tasks (if needed)
   if (millis() - lastCommandTime >= commandInterval) {
