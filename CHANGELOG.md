@@ -4,6 +4,21 @@ This file documents the most important changes in each version of the **RTC_DS13
 
 ---
 
+## [1.1.2] - 2026-12-26
+### Bug Fixes
+- Fixed 12-hour mode: PM hours were read incorrectly, and switching formats could store the wrong hour or AM/PM flag.
+- Setting the time now keeps the chip's current 12-hour or 24-hour format. Before, it always switched back to 24-hour mode.
+- The examples now compile on ESP8266, which has no `A3` pin (they use GPIO14/D5 for `SQW/OUT`), and on ESP32 boards that do not define `LED_BUILTIN`.
+
+### License and Credits
+- Credited DS1307RTC, by Michael Margolis and Paul Stoffregen, as the library this one is based on.
+- Corrected the license to LGPL 2.1 or later, the same terms as DS1307RTC. The README and license files said version 3.
+
+### Other Changes
+- Updated the repository URL in `library.properties` (thanks to Nicholas Humfrey).
+
+---
+
 ## [1.1.1] - 2025-01-30
 ### Improvements and New Features
 - Support for 12h/24h: You can now switch between time formats using the `SET_FORMAT` command.

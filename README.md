@@ -2,6 +2,14 @@
 
 The **RTC_DS1307_Library** allows easy interaction with the DS1307 Real-Time Clock (RTC) module, offering advanced functions for managing time and additional configurations such as square wave output and NV-RAM.
 
+## What's New in v1.1.2
+
+- **Fixed 12-hour mode.** PM hours are now read correctly, and setting the time keeps the format you chose with `SET_FORMAT`.
+- **Examples compile on ESP8266 and ESP32.** On ESP8266, connect `SQW/OUT` to GPIO14 (D5) instead of `A3`.
+- **License corrected to LGPL 2.1 or later**, with credit to DS1307RTC.
+
+See the [CHANGELOG](CHANGELOG.md) for details.
+
 ## What's New in v1.1.1
 
 This release includes significant improvements and new features:
